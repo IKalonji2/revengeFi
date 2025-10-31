@@ -1,0 +1,18 @@
+<div #card class="meme-card max-w-md mx-auto p-6 border-4 border-pink-600 rounded-xl shadow-[6px_6px_0px_#ff005c] bg-white flex flex-col items-center">
+  <h2 class="text-2xl md:text-3xl font-extrabold uppercase text-pink-600 mb-2 text-center">
+    {{title}}
+  </h2>
+
+  <p class="text-gray-800 text-center mb-2 font-semibold">{{quote}}</p>
+
+  <div *ngIf="hashtags?.length" class="text-green-400 text-sm font-bold text-center mb-4">
+    {{hashtags.join(' ')}}
+  </div>
+
+  <div class="flex gap-3 mt-4 flex-wrap justify-center">
+    <button class="bg-black text-white border-4 border-pink-600 px-5 py-2 font-bold rounded-xl uppercase hover:scale-105 transition-transform"
+            (click)="download()">Download Image</button>
+    <button class="bg-black text-white border-4 border-pink-600 px-5 py-2 font-bold rounded-xl uppercase hover:scale-105 transition-transform"
+            (click)="openTwitter()">Share to X</button>
+  </div>
+</div>

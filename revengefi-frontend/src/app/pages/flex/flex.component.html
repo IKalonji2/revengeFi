@@ -1,0 +1,34 @@
+<div class="max-w-lg mx-auto mt-8 p-6 border-4 border-pink-600 rounded-xl shadow-[6px_6px_0px_#ff005c] bg-white flex flex-col items-center">
+  <h2 class="text-3xl md:text-4xl font-extrabold uppercase text-pink-600 mb-4 text-center">
+    Flex of the Trench
+  </h2>
+
+  <app-wallet-connect (connected)="onConnected($event)"></app-wallet-connect>
+
+  <div *ngIf="wallet" class="w-full flex flex-col items-center mt-4">
+
+    <div class="mt-3 w-full flex justify-center">
+      <button class="bg-black text-white border-4 border-pink-600 px-6 py-3 font-bold rounded-xl uppercase hover:scale-105 transition-transform"
+              (click)="scanWallet()">Scan Wallet</button>
+    </div>
+
+    <div *ngIf="tokens.length" class="w-full mt-4">
+      <h3 class="text-xl font-bold mb-2 text-green-400 text-center">Tokens</h3>
+      <div *ngFor="let t of tokens" class="flex justify-between items-center bg-gray-100 border-2 border-green-400 p-2 mb-2 rounded-md">
+        <div class="w-32 font-bold">{{t.symbol}}</div>
+        <div class="text-gray-500 text-sm">value: ${{t.value.toFixed(8)}}</div>
+        <div class="text-gray-500 text-sm">status: {{t.status}}</div>
+      </div>
+    </div>
+
+    <div class="mt-3 w-full flex justify-center">
+      <button class="bg-black text-white border-4 border-pink-600 px-6 py-3 font-bold rounded-xl uppercase hover:scale-105 transition-transform"
+              (click)="generateFlex()">Generate Roast</button>
+    </div>
+
+    <div *ngIf="meme" class="mt-4 w-full flex justify-center">
+      <app-meme-card [title]="meme.title" [quote]="meme.quote" [hashtags]="meme.hashtags"></app-meme-card>
+    </div>
+    
+  </div>
+</div>
